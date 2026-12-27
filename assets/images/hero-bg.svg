@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="red" cx="0.3" cy="0.35" r="0.95">
+      <stop offset="0" stop-color="#ff2440"/>
+      <stop offset="0.55" stop-color="#f0102e"/>
+      <stop offset="1" stop-color="#cf0020"/>
+    </radialGradient>
+    <linearGradient id="white" x1="0" x2="1">
+      <stop offset="0" stop-color="#e3e9f3"/>
+      <stop offset="0.3" stop-color="#ffffff"/>
+      <stop offset="0.7" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dbe3ef"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="800" fill="url(#red)"/>
+  <!-- Bottle: left side down, right side back up -->
+  <path fill="url(#white)" d="M1038 0
+    C1030 90 965 200 958 275 C962 285 962 290 956 300
+    C938 370 936 450 940 520 C946 528 946 535 938 545
+    C934 620 962 720 968 800 L1264 800
+    C1270 720 1298 620 1294 545 C1286 535 1286 528 1292 520
+    C1296 450 1294 370 1276 300 C1270 290 1270 285 1274 275
+    C1267 200 1202 90 1194 0 Z"/>
+</svg>

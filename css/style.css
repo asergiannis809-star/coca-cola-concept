@@ -1,0 +1,1019 @@
+:root {
+  --red: #e4002b;
+  --ink: #1a0f0d;
+  --paper: #eeeeee;  /* page background, visible between sections */
+  --hero-bg: #f0102e;
+  --radius: clamp(20px, 3vw, 44px);  /* rounded corners of the sections */
+  --section-gap: clamp(56px, 8vw, 120px);
+  --glass: rgba(255, 255, 255, 0.35);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--red);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+/* Hero: slides at the back, headline and 3D can on top */
+.hero {
+  position: relative;
+  height: 100vh;
+  margin-bottom: var(--section-gap);  /* space below */
+  background: var(--hero-bg);
+  border-radius: 0 0 var(--radius) var(--radius);  /* its top touches the top of the page */
+  overflow: hidden;
+}
+
+/* Slides */
+.slides {
+  display: flex;                 /* slides in a row */
+  height: 100%;
+  overflow-x: auto;              /* scroll sideways when they don't fit */
+  scroll-snap-type: x mandatory; /* always stop on a slide */
+  scrollbar-width: none;
+  cursor: grab;
+  touch-action: pan-y;           /* sideways drags change slide, up/down scrolls the page */
+  user-select: none;
+}
+
+.slide {
+  position: relative;
+  flex: 0 0 100%;                /* don't grow, don't shrink, full width */
+  scroll-snap-align: start;
+}
+
+.slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;             /* fill the slide, crop the rest */
+}
+
+.slide-red img { object-position: left; }
+
+/* Zoomed in towards the right, which crops out the text printed in the photo */
+.slide-sprite { overflow: hidden; }
+
+.slide-sprite img {
+  position: absolute;
+  top: -15%;
+  right: 0;
+  width: 130%;
+  height: 130%;
+  object-position: right;
+}
+
+/* Phones: centre the photo on the Sprite cans */
+@media (max-aspect-ratio: 3/4) {
+  .slide-sprite img { object-position: 78% center; }
+}
+
+/* App slide: phones fade into a red background */
+.slide-app { background: linear-gradient(to right, #6b0000, #b80000); }
+
+.slide-app img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 55%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 20%);
+  mask-image: linear-gradient(to bottom, transparent, black 20%);
+}
+
+/* Gift card slide: square picture on the same red, with the white badge on it */
+.slide-gift { background: #f4010a; }
+
+.gift-art {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: min(100%, 55vh);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  container-type: inline-size;   /* lets the badge size itself from the picture (cqw) */
+}
+
+.gift-badge {
+  position: absolute;
+  top: 3%;
+  left: 56%;
+  width: 39%;
+  aspect-ratio: 1;
+  margin: 0;
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  background: white;
+  color: #f40009;
+  font: 800 4.3cqw / 1.25 Manrope, system-ui, sans-serif;
+  text-align: center;
+}
+
+.gift-badge strong {
+  display: inline-block;
+  padding: 0 1.6em;
+  border-radius: 0.4em;
+  background: #f40009;
+  color: white;
+  font-size: 1.2em;
+  line-height: 1.2;
+}
+
+/* Dark fade over the photos, so the headline stays readable */
+.slide-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.92) 35%, transparent 75%);
+}
+
+/* Headline: above the can on phones, on the left on wide screens */
+.headline {
+  position: absolute;
+  top: 115px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  color: white;
+  font-family: Montserrat, system-ui, sans-serif;
+  font-weight: 900;
+  font-size: min(14vw, 7vh);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  pointer-events: none;             /* swipes go through to the slides */
+  text-align: center;
+}
+
+.headline span { display: block; }  /* one word per line */
+
+
+/* Sprite slide: yellow text in the same spot as the headline */
+.sprite-text {
+  position: absolute;
+  top: 100px;
+  left: 0;
+  right: 0;
+  color: #ffe600;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: min(8.6vw, 4.6vh);
+  line-height: 1.1;
+  text-align: center;
+  pointer-events: none;
+}
+
+.sprite-text p {
+  margin: 0;
+  font-weight: 800;
+}
+
+.sprite-text span {
+  font-family: "Abril Fatface", serif;
+  font-weight: 400;
+  font-size: 1.1em;
+}
+
+.sprite-text small {
+  display: block;
+  margin-top: 0.75rem;
+  color: white;
+  font-size: 0.875rem;
+}
+
+/* App slide: heading, text and button */
+.app-text {
+  position: absolute;
+  top: 85px;
+  left: 6%;
+  right: 6%;
+  color: white;
+  font-family: "Noto Sans", system-ui, sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
+
+.app-text h2 {
+  margin: 0;
+  font-size: min(7vw, 4.6vh);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.app-text p {
+  margin: 0.5rem 0 1.25rem;
+  font-size: clamp(0.9375rem, 1.3vw, 1.375rem);
+  font-weight: 500;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.75em 3em;
+  border-radius: 999px;
+  background: white;
+  color: black;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.button:hover { background: #ffd9dd; }
+
+/* Gift card slide */
+.gift-text {
+  position: absolute;
+  top: 80px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  color: white;
+  text-align: center;
+  pointer-events: none;
+}
+
+.gift-text span { display: block; }
+
+.gift-intro {
+  font: 800 min(5.4vw, 3vh) / 1.2 Manrope, system-ui, sans-serif;
+}
+
+.gift-intro img {
+  width: 4.6em;
+  height: 1.6em;
+  margin-inline: -0.35em;
+  object-fit: cover;               /* crops the empty space around the lettering */
+  vertical-align: middle;
+  filter: brightness(0) invert(1); /* white */
+}
+
+.gift-title {
+  font-family: "Noto Serif Display", serif;
+  font-size: min(11vw, 6.5vh);
+  font-stretch: 62.5%;
+  font-weight: 900;
+  line-height: 1.05;
+  transform: scaleY(1.25);         /* taller, narrower letters */
+  transform-origin: top;
+}
+
+/* Which text shows on which slide (counted from 0).
+   The old text and the can fade out, then the new text fades in. */
+.headline,
+.can,
+.sprite-text,
+.app-text,
+.gift-text,
+.gift-badge {
+  opacity: 0;
+  visibility: hidden;            /* can't be clicked, dragged or tabbed to */
+  transition: opacity 0.35s ease, visibility 0.35s;
+}
+
+.hero[data-slide="0"] :is(.headline, .can),
+.hero[data-slide="1"] .sprite-text,
+.hero[data-slide="2"] .app-text,
+.hero[data-slide="3"] :is(.gift-text, .gift-badge) {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0.25s;
+}
+
+.hero[data-slide="2"] .button { pointer-events: auto; }
+
+.can {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 45%); /* push the lower part below the hero's edge */
+  width: min(1000px, 120%);
+  height: 160%;                  /* the can's size */
+  clip-path: inset(11% max(8%, 50% - 40vh) 0); /* only the can itself catches the pointer */
+  cursor: grab;
+  touch-action: pan-y;           /* sideways drag spins, up/down scrolls */
+}
+
+.can:active { cursor: grabbing; }
+
+/* Phones and touch screens: the can covers the slide, so swipes go through it to change slide */
+@media (pointer: coarse), (max-width: 820px) {
+  .can { pointer-events: none; }
+}
+
+/* Wide screens: headline on the left, can on the right in front of the bottle */
+@media (min-aspect-ratio: 4/3) {
+  .slide-red img { object-position: center; }
+  .slide-sprite::after { background: linear-gradient(to right, black 38%, transparent 65%); }
+  .slide-app img {
+    width: 58%;
+    height: 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 20%);
+    mask-image: linear-gradient(to right, transparent, black 20%);
+  }
+  .can { left: 73%; }
+  .app-text {
+    top: 53%;
+    left: 7%;
+    right: auto;
+    width: 34%;
+    transform: translateY(-50%);
+    text-align: left;
+  }
+  .app-text h2 { font-size: min(2.7vw, 7.5vh); }
+  .gift-art {
+    left: auto;
+    right: 5%;
+    width: min(100vh - 65px, 48vw);
+    transform: none;
+  }
+  .gift-text {
+    top: 53%;
+    left: 7%;
+    right: auto;
+    transform: translateY(-50%);
+    text-align: left;
+  }
+  .gift-intro { font-size: min(2.3vw, 5vh); }
+  .gift-title { font-size: min(4.9vw, 12vh); }
+  .sprite-text {
+    top: 53%;
+    left: 7%;
+    right: auto;
+    transform: translateY(-50%);
+    font-size: min(6.2vw - 3.4vh, 12vh);
+    text-align: left;
+  }
+  .headline {
+    top: 55%;
+    left: 7%;
+    right: auto;
+    transform: translateY(-50%);
+    font-size: min(13.8vw - 7.6vh, 24vh); /* fills the space beside the can */
+    text-align: left;
+  }
+}
+
+/* Carousel controls */
+/* Dots: on top of the slides, bottom left */
+.dots {
+  position: absolute;
+  bottom: 32px;
+  left: 7%;
+  display: flex;
+  gap: 10px;
+}
+
+.dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: rgb(255 255 255 / 0.55);
+  cursor: pointer;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+/* Invisible area around each dot, so it's easier to hit */
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: -14px -5px;
+}
+
+.dot:hover { background: white; }
+
+.dot:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+/* The current slide's dot stretches into a white pill */
+.dot.active {
+  width: 40px;
+  background: white;
+}
+
+/* Sign up for updates */
+.updates {
+  position: relative;
+  z-index: 1;                      /* in front of the footer, which starts behind it */
+  padding: clamp(40px, 4.5vw, 72px) 6%;
+  border-radius: var(--radius);
+  background: #353535;
+  color: white;
+  font-family: "Noto Sans", system-ui, sans-serif;
+}
+
+.updates-content {
+  display: flex;
+  flex-wrap: wrap;                 /* the button drops below the text on phones */
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.updates h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.625rem, 2vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.updates p {
+  max-width: 620px;
+  margin: 0;
+  font-size: clamp(1rem, 1.1vw, 1.25rem);
+  font-weight: 500;
+}
+
+.updates-button {
+  flex: 0 1 446px;
+  padding: 9px 24px;
+  border: 2px solid white;
+  border-radius: 999px;
+  color: white;
+  font-size: clamp(1rem, 1.1vw, 1.25rem);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.updates-button:hover {
+  background: white;
+  color: black;
+}
+
+.updates-button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .updates-button { flex-basis: 100%; }
+}
+
+/* Products */
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+.brands {
+  --arrow: clamp(20px, 4vw, 60px); /* how far the selected bar points into the left half */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: var(--section-gap);
+  scroll-margin-top: 64px;         /* stop below the fixed navbar */
+  border-radius: var(--radius);
+  overflow: clip;                  /* cuts the photos and bars to the rounded corners */
+}
+
+/* Left half: the selected brand's photo, under a fade of its darker colour */
+.brand-preview {
+  --brand-dark: color-mix(in srgb, var(--brand) 72%, black);
+  position: relative;
+  overflow: clip;
+  background: var(--brand-dark);
+  color: white;
+  transition: background-color 0.35s ease;
+}
+
+.brand-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.brand-photo.active { opacity: 1; }
+
+/* Dark behind the text at the top and bottom, clear in the middle */
+.brand-preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--brand-dark) 8%,
+    transparent 42%,
+    transparent 58%,
+    var(--brand-dark) 96%
+  );
+}
+
+.brand-preview-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;  /* heading at the top, name and button at the bottom */
+  height: 100%;
+  padding: clamp(24px, 4vw, 64px) calc(var(--arrow) + 8px) clamp(24px, 4vw, 64px) clamp(14px, 5vw, 96px);
+}
+
+.brands h2 {
+  margin: 0;
+  font: 700 clamp(1.125rem, 3.2vw, 3.25rem) / 1.2 "Noto Sans", system-ui, sans-serif;
+  text-wrap: balance;              /* splits into even lines */
+}
+
+.brand-name {
+  margin: 0 0 0.5em;
+  font: 900 clamp(1.125rem, 5vw, 6rem) / 1 Montserrat, system-ui, sans-serif;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.brand-link {
+  padding: 0.75em clamp(0.8em, 3vw, 3em);
+  font: 700 clamp(0.75rem, 1.2vw, 1.25rem) / 1.5 "Noto Sans", system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+/* Right half: one coloured bar per brand, stacked edge to edge */
+.brand-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.brand-list button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(88px, 15vh, 150px);
+  padding: 14px 24px;
+  border: none;
+  background: var(--brand);
+  cursor: pointer;
+}
+
+/* The triangle: hidden behind the bar's edge until the bar is selected */
+.brand-list button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: calc(100% - 1px);         /* 1px overlap, so there's no hairline gap */
+  width: var(--arrow);
+  background: var(--brand);
+  clip-path: polygon(100% 0, 100% 100%, 0 50%);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+
+.brand-list button[aria-pressed="true"]::before { transform: scaleX(1); }
+
+.brand-list img {
+  display: block;
+  width: min(190px, 100%);
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;             /* whole logo, never stretched */
+  transition: transform 0.2s ease;
+}
+
+@media (hover: hover) {
+  .brand-list button:hover img { transform: scale(1.1); }
+}
+
+.brand-list button:active img { transform: scale(0.98); }
+
+.brand-list button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -6px;            /* inside the bar, so its neighbours don't cover it */
+}
+
+/* Zigzags drifting through the gaps between the sections */
+.zigzag {
+  --tile: round(var(--section-gap) * 2, 2px);  /* length of one zigzag */
+  --row: round(var(--section-gap) / 2, 1px);   /* distance between the lines */
+  --tilt: -12deg;
+  position: relative;
+  z-index: -1;  /* behind the sections */
+  /* Fills the gap, plus a bit behind both sections so it shows in their rounded corners */
+  height: calc(var(--section-gap) + var(--radius) * 2);
+  margin-top: calc((var(--section-gap) + var(--radius)) * -1);
+  margin-bottom: calc(var(--radius) * -1);
+  overflow: hidden;
+}
+
+/* Mirrored: leans and moves the other way */
+.zigzag.reverse { transform: scaleX(-1); }
+
+/* The pattern is bigger than the strip, so its tilted edges never show.
+   It moves by exactly one zigzag, then starts over, so the loop is invisible */
+.zigzag::before {
+  content: "";
+  position: absolute;
+  inset: -15vw -15vw -15vw calc(-15vw - var(--tile));
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 60' preserveAspectRatio='none'%3E%3Cpath d='M-120-48 0-12 120-48 240-12 360-48M-120 12 0 48 120 12 240 48 360 12M-120 72 0 108 120 72 240 108 360 72' fill='none' stroke='black' stroke-width='23'/%3E%3C/svg%3E") 0 0 / var(--tile) var(--row);
+  animation: zigzag 12s linear infinite;  /* more seconds = slower */
+}
+
+@keyframes zigzag {
+  from { transform: rotate(var(--tilt)); }
+  to { transform: rotate(var(--tilt)) translateX(var(--tile)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zigzag::before { animation: none; }
+}
+
+/* Navigation */
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+/* Frosted glass, for the navbar and the dropdown panel.
+   The navbar's is on its own layer: glass inside glass can't blur the page */
+nav::before,
+.dropdown {
+  background: rgb(255 255 255 / 0.65);  /* light enough for black text on dark slides */
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+  backdrop-filter: blur(10px) saturate(180%);
+}
+
+nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.logo img {
+  display: block;
+  width: 130px;
+  height: 44px;
+  object-fit: cover;              /* crops the empty space around the lettering */
+  margin-left: 12px;
+  filter: brightness(0);          /* black */
+}
+
+.nav-start {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.signup {
+  padding: 8px 20px;
+  border-radius: 999px;            /* fully rounded ends */
+  background: black;
+  color: white;
+  font: 700 0.9375rem / 1.5 "Noto Sans", system-ui, sans-serif;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.signup:hover { background: var(--red); }
+
+#menu {
+  display: flex;
+  margin: 0;
+  padding: 0 12px 0 0;
+  list-style: none;
+}
+
+#menu > li > a,
+.dropdown-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 18px;
+  border: none;
+  background: none;
+  color: black;
+  font: 700 1rem / 1.5 "Noto Sans", system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#menu > li > a:hover,
+.dropdown-button:hover { background-color: var(--glass); }
+
+/* Points right when closed, down when open */
+.arrow {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  transition: rotate 0.2s ease-out;
+}
+
+[aria-expanded="true"] > .arrow { rotate: 90deg; }
+
+/* Black line under the open link */
+.dropdown-button::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 0;
+  height: 5px;
+  background: black;
+  opacity: 0;
+}
+
+.dropdown-button[aria-expanded="true"]::after { opacity: 1; }
+
+/* The panel: same place and size for every link */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 12px;
+  width: 580px;
+  height: 490px;
+  max-height: calc(100vh - 100px);  /* never taller than a small window */
+  overflow-y: auto;
+  padding: 28px 24px;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.25);
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 -8px;
+  transition: opacity 0.18s ease-out, translate 0.18s ease-out, visibility 0.18s;
+}
+
+[aria-expanded="true"] + .dropdown {
+  visibility: visible;
+  opacity: 1;
+  translate: none;
+}
+
+/* Going from one open panel to the other: swap at once, no flicker */
+.switching .dropdown { transition: none; }
+
+.dropdown ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dropdown a {
+  display: block;
+  padding: 10px 16px;
+  color: black;
+  font: 500 1.375rem / 1.4 "Noto Sans", system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.dropdown a:hover {
+  background: white;
+  color: var(--red);
+}
+
+.dropdown .all { font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dropdown, .arrow { transition: none; }
+}
+
+.menu-button { display: none; }
+
+/* Phones: the links move into a menu that opens under the navbar */
+@media (max-width: 820px) {
+  .logo img {
+    width: 100px;
+    height: 34px;
+    margin-left: 4px;
+  }
+
+  .menu-button {
+    display: block;
+    width: 57px;
+    height: 57px;
+    padding: 14px;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+
+  .menu-button svg {
+    display: block;
+    stroke: black;
+    stroke-width: 2.5;
+  }
+
+  #menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100dvh - 60px);
+    overflow-y: auto;
+    padding: 8px 0;
+    background: white;
+    box-shadow: 0 16px 24px rgb(0 0 0 / 0.2);
+  }
+
+  #menu.open { display: block; }
+
+  #menu > li > a,
+  .dropdown-button {
+    width: 100%;
+    justify-content: space-between;
+    padding: 14px 20px;
+  }
+
+  .dropdown-button::after { display: none; }
+
+  /* The links unfold under the button instead of in a panel */
+  .dropdown {
+    display: none;
+    position: static;
+    width: auto;
+    height: auto;
+    max-height: none;
+    padding: 0 8px 12px 16px;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  [aria-expanded="true"] + .dropdown { display: block; }
+
+  .dropdown a {
+    padding: 10px 12px;
+    font-size: 1.0625rem;
+  }
+}
+
+main { flex: 1; }
+
+/* Footer */
+footer {
+  /* Starts a little behind the box above, so its black fills that box's rounded corners */
+  margin-top: calc(var(--radius) * -1);
+  padding: calc(clamp(56px, 9.5vw, 150px) + var(--radius)) 6% 40px;
+  background: black;
+  color: white;
+  font-family: "Noto Sans", system-ui, sans-serif;
+}
+
+footer a {
+  color: white;
+  text-decoration: none;
+}
+
+footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+footer svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 50px;
+  border-bottom: 1px solid white;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  font: 500 1.625rem / 1 Manrope, system-ui, sans-serif;
+}
+
+.footer-logo img {
+  width: 142px;
+  height: auto;
+}
+
+.country {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 21px;
+  border: 2px solid white;
+  border-radius: 999px;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.country svg { width: 28px; }
+
+/* Three link columns, with the social icons pushed to the right */
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 270px)) 1fr;
+  padding: 50px 0;
+  border-bottom: 1px solid white;
+}
+
+.footer-column { padding-right: 24px; }
+
+.footer-column h2 {
+  margin: 0 0 30px;
+  color: #d0d0d0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.footer-column li + li { margin-top: 24px; }
+
+.footer-column a {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.footer-column a:hover { text-decoration: underline; }
+
+.social {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+.social a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid white;
+  border-radius: 50%;
+}
+
+.social svg { width: 22px; }
+
+.country,
+.social a { transition: background-color 0.2s ease, color 0.2s ease; }
+
+:is(.country, .social a):hover {
+  background: white;
+  color: black;
+}
+
+footer a:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+}
+
+.disclaimer {
+  margin: 32px 0 0;
+  color: #b8b8b8;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 1000px) {
+  .footer-links {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 40px;
+  }
+
+  .social {
+    grid-column: 1 / -1;           /* its own row below the columns */
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-links { grid-template-columns: 1fr; }
+}
+
+.slides.dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;        /* follow the pointer freely, snap again afterwards */
+}

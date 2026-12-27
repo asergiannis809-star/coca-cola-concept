@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Coca-Cola concept | Sergiannis Designs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Inter:wght@800&family=Manrope:wght@500;800&family=Montserrat:wght@900&family=Noto+Sans:wght@500;700;800&family=Noto+Serif+Display:wdth,wght@62.5,900&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <nav lang="el">
+    <div class="nav-start">
+      <a href="index.html" class="logo">
+        <img src="assets/images/coca-cola-transparent-coca-cola-free-free-png.webp" alt="Coca-Cola, αρχική σελίδα">
+      </a>
+      <a href="#" class="signup">Εγγραφή</a>
+    </div>
+    <button type="button" class="menu-button" aria-label="Μενού" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <ul id="menu">
+      <li><a href="#products">Προϊόντα</a></li>
+      <li>
+        <button type="button" class="dropdown-button" aria-expanded="false" aria-controls="discover-menu">
+          Ανακάλυψε
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <div class="dropdown" id="discover-menu" data-lenis-prevent>
+          <ul>
+            <li><a href="#">Coca-Cola Christmas - Διαγωνισμός</a></li>
+            <li><a href="#">Sprite Euroleague - Διαγωνισμός</a></li>
+            <li><a href="#">Coke Supercan - Διαγωνισμός</a></li>
+            <li><a href="#">Schweppes - Διαγωνισμός</a></li>
+            <li><a href="#">Coca-Cola QSR combos - Διαγωνισμός</a></li>
+            <li><a href="#">Coca-Cola Scan Your Glass - Διαγωνισμός</a></li>
+            <li><a href="#">Coca-Cola App</a></li>
+            <li><a href="#" class="all">Ανακάλυψε όλες τις καμπάνιες</a></li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <button type="button" class="dropdown-button" aria-expanded="false" aria-controls="practices-menu">
+          Υπεύθυνες Πρακτικές
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <div class="dropdown" id="practices-menu" data-lenis-prevent>
+          <ul>
+            <li><a href="#">Για το περιβάλλον</a></li>
+            <li><a href="#">Για την κοινωνία</a></li>
+            <li><a href="#">This is Happening</a></li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+  </nav>
+  <main>
+    <section class="hero" aria-label="Promotions" data-slide="0">
+      <!-- Moving background -->
+      <div class="slides" tabindex="0">
+        <div class="slide slide-red"><img src="assets/images/hero-bg.svg" alt=""></div>
+        <div class="slide slide-photo slide-sprite"><img src="assets/images/hero-sprite.webp" alt="Sprite cans on ice: win EuroLeague tickets"></div>
+        <div class="slide slide-app"><img src="assets/images/hero-brands.webp" alt="Four phones showing the Fanta, Coca-Cola, Powerade and Sprite logos"></div>
+        <div class="slide slide-gift">
+          <div class="gift-art">
+            <img src="assets/images/hero-giftcard.webp" alt="Public gift card with Christmas ornaments">
+            <p class="gift-badge" lang="el"><span>ΚΑΘΕ ΜΕΡΑ<br>500 ΤΥΧΕΡΟΙ<br><strong>10€</strong><br>ΔΩΡΟΚΑΡΤΑ<br>PUBLIC</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stays in place on top -->
+      <h1 class="headline">
+        <span>Taste </span><span>the </span><span>feeling.</span>
+      </h1>
+      <!-- Replaces the headline on the Sprite slide -->
+      <div class="sprite-text" lang="el">
+        <p>ΔΙΕΚΔΙΚΗΣΕ<br>ΕΙΣΙΤΗΡΙΑ<br>ΓΙΑ ΤΟΥΣ ΑΓΩΝΕΣ<br><span>EUROLEAGUE</span></p>
+        <small>Δες Όρους &amp; Προϋποθέσεις</small>
+      </div>
+      <!-- Replaces the headline on the app slide -->
+      <div class="app-text" lang="el">
+        <h2>Κατέβασε την εφαρμογή Coca-Cola</h2>
+        <p>Μείνε πάντα ένα βήμα μπροστά με αποκλειστικά δώρα και εκπλήξεις — όλα στα χέρια σου.</p>
+        <a href="#" class="button">Μάθε περισσότερα</a>
+      </div>
+      <!-- Replaces the headline on the gift card slide -->
+      <h2 class="gift-text" lang="el">
+        <span class="gift-intro">Απόλαυσε μία <img src="assets/images/coca-cola-transparent-coca-cola-free-free-png.webp" alt="Coca-Cola"> και</span>
+        <span class="gift-title">ΔΙΕΚΔΙΚΗΣΕ<br>ΜΟΝΑΔΙΚΑ ΔΩΡΑ!</span>
+      </h2>
+      <div class="can" role="img" aria-label="Coca-Cola can covered in water drops"></div>
+
+      <div class="dots">
+        <button type="button" class="dot active" aria-label="Slide 1" aria-current="true"></button>
+        <button type="button" class="dot" aria-label="Slide 2"></button>
+        <button type="button" class="dot" aria-label="Slide 3"></button>
+        <button type="button" class="dot" aria-label="Slide 4"></button>
+      </div>
+    </section>
+
+    <div class="zigzag" aria-hidden="true"></div>
+
+    <section class="brands" id="products" aria-labelledby="products-title">
+      <div class="brand-preview" style="--brand: #f40009">
+        <!-- Background photos, in the same order as the bars -->
+        <img class="brand-photo active" src="assets/images/products/coca-cola.webp" alt="" loading="lazy" style="object-position: 50% 15%">
+        <img class="brand-photo" src="assets/images/products/fanta.webp" alt="" loading="lazy" style="object-position: 50% 45%">
+        <img class="brand-photo" src="assets/images/products/sprite.webp" alt="" loading="lazy" style="object-position: 50% 40%">
+        <img class="brand-photo" src="assets/images/products/schweppes.webp" alt="" loading="lazy" style="object-position: 50% 70%">
+        <img class="brand-photo" src="assets/images/products/powerade.webp" alt="" loading="lazy" style="object-position: 50% 32%">
+        <img class="brand-photo" src="assets/images/products/fuze-tea.webp" alt="" loading="lazy" style="object-position: 50% 38%">
+        <div class="brand-preview-text">
+          <h2 id="products-title" lang="el">Ανακάλυψε τα Προϊόντα μας</h2>
+          <div>
+            <p class="brand-name" aria-live="polite">Coca-Cola</p>
+            <a class="button brand-link" href="https://www.coca-cola.com/gr/el/brands/coca-cola" target="_blank" rel="noopener" lang="el">Μάθε περισσότερα</a>
+          </div>
+        </div>
+      </div>
+      <ul class="brand-list">
+        <li>
+          <button type="button" style="--brand: #f40009" data-link="https://www.coca-cola.com/gr/el/brands/coca-cola" aria-pressed="true">
+            <img src="assets/images/brands/coca-cola-white.webp" alt="Coca-Cola" width="452" height="150" loading="lazy">
+          </button>
+        </li>
+        <li>
+          <button type="button" style="--brand: #f04e00" data-link="https://www.coca-cola.com/gr/el/brands/fanta" aria-pressed="false">
+            <img src="assets/images/brands/fanta-white.webp" alt="Fanta" width="454" height="326" loading="lazy">
+          </button>
+        </li>
+        <li>
+          <button type="button" style="--brand: #00863d" data-link="https://www.coca-cola.com/gr/el/brands/sprite" aria-pressed="false">
+            <img src="assets/images/brands/sprite-white.webp" alt="Sprite" width="452" height="394" loading="lazy">
+          </button>
+        </li>
+        <li>
+          <button type="button" style="--brand: #d69400" data-link="https://www.coca-cola.com/gr/el/brands/schweppes" aria-pressed="false">
+            <img src="assets/images/brands/schweppes-white.webp" alt="Schweppes" width="436" height="398" loading="lazy">
+          </button>
+        </li>
+        <li>
+          <button type="button" style="--brand: #0072ce" data-link="https://www.coca-cola.com/gr/el/brands/powerade" aria-pressed="false">
+            <img src="assets/images/brands/powerade-white.webp" alt="Powerade" width="454" height="194" loading="lazy">
+          </button>
+        </li>
+        <li>
+          <button type="button" style="--brand: #5b8a10" data-link="https://www.coca-cola.com/gr/el/brands/fuzetea" aria-pressed="false">
+            <img src="assets/images/brands/fuze-tea-white.webp" alt="Fuze Tea" width="408" height="446" loading="lazy">
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <div class="zigzag reverse" aria-hidden="true"></div>
+
+    <section class="updates" aria-labelledby="updates-title" lang="el">
+      <div class="updates-content">
+        <div>
+          <h2 id="updates-title">Ενημερώσου</h2>
+          <p>Κάνε εγγραφή τώρα για αποκλειστική πρόσβαση στον κόσμο της Coca-Cola!</p>
+        </div>
+        <a href="#" class="updates-button">Λήψη Ενημερώσεων</a>
+      </div>
+    </section>
+  </main>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/",
+  "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.mjs"
+} }
+</script>
+<script type="module" src="js/can.js"></script>
+<script type="module" src="js/scroll.js"></script>
+
+  <footer lang="el">
+    <div class="footer-top">
+      <a href="index.html" class="footer-logo">
+        <img src="assets/images/brands/coca-cola-white.webp" alt="Coca-Cola" width="452" height="150">
+        <span>Ελλάδα</span>
+      </a>
+      <a href="#" class="country" lang="en">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7.500-6.800 7.500-12.300a7.500 7.500 0 0 0-15 0C4.500 15.200 12 22 12 22z"/><circle cx="12" cy="9.700" r="2.700"/></svg>
+        Greece
+      </a>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-column">
+        <h2>ΜΑΘΕ ΓΙΑ ΕΜΑΣ</h2>
+        <ul>
+          <li><a href="#">Η Εταιρεία μας</a></li>
+          <li><a href="#">Κέντρο Ενημέρωσης</a></li>
+          <li><a href="#">Ιστορία</a></li>
+          <li><a href="#">Καριέρα</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h2>ΜΑΘΕ ΠΕΡΙΣΣΟΤΕΡΑ</h2>
+        <ul>
+          <li><a href="#">Συχνές Ερωτήσεις</a></li>
+          <li><a href="#">Χάρτης Ιστοτόπου</a></li>
+          <li><a href="#">Επικοινώνησε μαζί μας</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h2>ΝΟΜΙΚΟ ΠΕΡΙΕΧΟΜΕΝΟ</h2>
+        <ul>
+          <li><a href="#">Όροι Χρήσης</a></li>
+          <li><a href="#">Δήλωση Ιδιωτικού Απορρήτου Καταναλωτών</a></li>
+          <li><a href="#">Δήλωση για τα Cookie</a></li>
+          <li><a href="#">Ρυθμίσεις Cookies</a></li>
+          <li><a href="#">Δήλωση Προσβασιμότητας</a></li>
+        </ul>
+      </div>
+      <ul class="social">
+        <li><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.8" cy="7.2" r="0.6" fill="currentColor"/></svg></a></li>
+        <li><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M5 5h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zm5 3.8v6.4l5.4-3.2z"/></svg></a></li>
+        <li><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M13.6 21v-8h2.7l.5-3.3h-3.2V7.8c0-1 .4-1.7 1.8-1.7h1.6V3.2C16.6 3.1 15.700 3 14.700 3c-2.600 0-4.300 1.500-4.300 4.300v2.400H7.500V13h2.900v8z"/></svg></a></li>
+      </ul>
+    </div>
+
+    <p class="disclaimer" lang="en">Unofficial concept by Argyris Sergiannis. Not affiliated with or endorsed by The Coca-Cola Company.</p>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
